@@ -1,0 +1,53 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "LaTeX: Build PDF",
+      "type": "shell",
+      "command": "latexmk",
+      "args": [
+        "-xelatex",
+        "-interaction=nonstopmode",
+        "main.tex"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": {
+        "owner": "latex",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(?:(.*):(\\d+):|!)(.*)",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        }
+      }
+    },
+    {
+      "label": "LaTeX: Convert to Word (.docx)",
+      "type": "shell",
+      "command": "bash",
+      "args": [
+        "scripts/convert-to-docx.sh"
+      ],
+      "group": "build",
+      "dependsOn": [
+        "LaTeX: Build PDF"
+      ],
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    },
+    {
+      "label": "LaTeX: Clean artifacts",
+      "type": "shell",
+      "command": "latexmk",
+      "args": [
+        "-C"
+      ]
+    }
+  ]
+}

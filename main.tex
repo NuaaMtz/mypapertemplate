@@ -1,0 +1,25 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,12pt]{ctexart}
+
+\input{preamble}
+
+\title{中英文论文模板自动/ Bilingual Paper Template}
+\author{Author Name}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+\newpage
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/method}
+\input{sections/experiment}
+\input{sections/conclusion}
+
+\bibliographystyle{plain}
+\bibliography{bibliography/references}
+
+\end{document}
